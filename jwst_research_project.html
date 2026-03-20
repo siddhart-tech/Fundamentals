@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JWST Impossible Galaxies — Research Project Document</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0e;
+    --ink-2: #2a2a2a;
+    --ink-3: #555;
+    --ink-4: #888;
+    --paper: #faf8f4;
+    --paper-2: #f2efe8;
+    --paper-3: #e8e3d8;
+    --gold: #b8922a;
+    --gold-l: #f0dfa0;
+    --teal: #1a6b5a;
+    --teal-l: #d0ede6;
+    --coral: #8c3a28;
+    --coral-l: #f5ddd8;
+    --indigo: #2d3a7a;
+    --indigo-l: #dce2f5;
+    --rule: #d4cfc4;
+    --serif: 'EB Garamond', Georgia, serif;
+    --sans: 'Outfit', system-ui, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { background: var(--paper-3); }
+
+  body {
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+    background: var(--paper);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 64px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 28px;
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-size: 46px;
+    font-weight: 500;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+  }
+  .cover-sub {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 52px;
+    letter-spacing: .02em;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 28px;
+  }
+  .cover-meta-item { padding-right: 24px; }
+  .cover-meta-item + .cover-meta-item { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 24px; }
+  .meta-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 4px;
+  }
+  .meta-value {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+  }
+
+  /* ── Body layout ── */
+  .body-content { padding: 64px; }
+
+  /* ── Section structure ── */
+  .section { margin-bottom: 64px; }
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .12em;
+    color: var(--gold);
+  }
+  .section-rule hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid var(--rule);
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 28px 0 10px;
+  }
+  p { margin-bottom: 14px; color: var(--ink-2); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── Pull quote ── */
+  .pull {
+    border-left: 3px solid var(--gold);
+    margin: 28px 0;
+    padding: 4px 0 4px 24px;
+  }
+  .pull p {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  /* ── Inline highlight ── */
+  .hl { background: var(--gold-l); padding: 1px 5px; border-radius: 2px; font-style: normal; }
+
+  /* ── Track cards ── */
+  .tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .track-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .track-card-head {
+    padding: 14px 16px 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .track-card-head .icon { font-size: 20px; margin-bottom: 6px; }
+  .track-card-head .tname {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .track-card-head .tmembers {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-top: 2px;
+  }
+  .track-card-body { padding: 14px 16px; background: var(--paper-2); }
+  .track-card-body ul { list-style: none; padding: 0; }
+  .track-card-body ul li {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--paper-3);
+    line-height: 1.4;
+  }
+  .track-card-body ul li:last-child { border-bottom: none; }
+  .track-card-body ul li::before { content: '→  '; color: var(--gold); font-weight: 600; }
+
+  .t-theory .track-card-head { background: var(--indigo-l); border-bottom-color: #b8c0e0; }
+  .t-astro .track-card-head { background: var(--teal-l); border-bottom-color: #9fd4c8; }
+  .t-data .track-card-head { background: var(--coral-l); border-bottom-color: #e0b8b0; }
+
+  /* ── Timeline ── */
+  .timeline { margin: 24px 0; }
+  .tl-phase { margin-bottom: 20px; }
+  .tl-phase-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .tl-phase-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+  .tl-phase-name {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .tl-phase-dur {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-left: auto;
+  }
+  .tl-phase-bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--paper-3);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .tl-phase-fill { height: 100%; border-radius: 3px; }
+  .fill-ph1 { background: var(--indigo); }
+  .fill-ph2 { background: var(--teal); }
+  .fill-ph3 { background: var(--gold); }
+  .fill-ph4 { background: var(--coral); }
+  .tl-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tl-item {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-3);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 6px 9px;
+    line-height: 1.35;
+  }
+  .tl-item .track-dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .dot-t { background: var(--indigo); }
+  .dot-a { background: var(--teal); }
+  .dot-d { background: var(--coral); }
+  .dot-all { background: var(--gold); }
+
+  /* ── Milestone table ── */
+  .ms-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  .ms-table th {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .ms-table td {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--paper-3);
+    vertical-align: top;
+  }
+  .ms-table tr:last-child td { border-bottom: none; }
+  .ms-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .badge-check { background: var(--indigo-l); color: var(--indigo); }
+  .badge-data { background: var(--coral-l); color: var(--coral); }
+  .badge-review { background: var(--teal-l); color: var(--teal); }
+  .badge-output { background: var(--gold-l); color: #7a5f10; }
+
+  /* ── Phase blocks (per track) ── */
+  .phase-block {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .phase-block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .phase-block-head .ph-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: var(--ink-4);
+    text-transform: uppercase;
+  }
+  .phase-block-head .ph-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .phase-block-head .ph-dur {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-4);
+    margin-left: auto;
+  }
+  .phase-block-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .phase-col { padding: 14px 16px; }
+  .phase-col + .phase-col { border-left: 1px solid var(--paper-3); background: var(--paper-2); }
+  .phase-col-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 8px;
+  }
+  .phase-col ul { list-style: none; padding: 0; }
+  .phase-col ul li {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding: 3px 0;
+    border-bottom: 1px solid var(--paper-3);
+    line-height: 1.4;
+  }
+  .phase-col ul li:last-child { border-bottom: none; }
+  .phase-col ul li::before { content: '·  '; color: var(--ink-4); }
+
+  .ph-theory .phase-block-head { background: var(--indigo-l); }
+  .ph-astro .phase-block-head { background: var(--teal-l); }
+  .ph-data .phase-block-head { background: var(--coral-l); }
+
+  /* ── Expected results box ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .result-box {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .result-box-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    margin-bottom: 10px;
+  }
+  .result-box-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .result-box ul { list-style: none; padding: 0; }
+  .result-box ul li {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-3);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--paper-3);
+    line-height: 1.4;
+  }
+  .result-box ul li:last-child { border-bottom: none; }
+  .result-box ul li::before { content: '✓  '; color: var(--teal); font-weight: 700; }
+  .result-theory { border-top: 3px solid var(--indigo); }
+  .result-astro { border-top: 3px solid var(--teal); }
+  .result-data { border-top: 3px solid var(--coral); }
+  .result-group { border-top: 3px solid var(--gold); }
+
+  /* ── Tool stack table ── */
+  .tool-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .tool-table th {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-4);
+    text-align: left;
+    padding: 7px 10px;
+    background: var(--paper-2);
+    border-bottom: 2px solid var(--rule);
+  }
+  .tool-table td {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-2);
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--paper-3);
+    vertical-align: top;
+  }
+  .tool-table tr:last-child td { border-bottom: none; }
+  .tool-name { font-family: var(--mono); font-size: 11.5px; color: var(--indigo); }
+
+  /* ── Footer ── */
+  .doc-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.35);
+    padding: 24px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+  }
+
+  /* ── Print ── */
+  @media print {
+    html { background: white; }
+    body { max-width: 100%; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .track-card-head, .phase-block-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-eyebrow">Independent Undergraduate Research · 2025–2026</div>
+  <div class="cover-title">JWST <em>Impossible</em><br>Galaxies at z = 10–14</div>
+  <div class="cover-sub">A multi-track research programme studying anomalous early-universe galaxy populations<br>discovered by the James Webb Space Telescope</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="meta-label">Team</div>
+      <div class="meta-value">7 members · 3 tracks</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="meta-label">Duration</div>
+      <div class="meta-value">18 months</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="meta-label">Level</div>
+      <div class="meta-value">Undergraduate (Y1–Y2)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BODY ══ -->
+<div class="body-content">
+
+  <!-- 1. Introduction -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">01</span><hr>
+    </div>
+    <h2>Introduction</h2>
+    <p>Since its first science operations in 2022, the James Webb Space Telescope has produced one of the most striking surprises in modern cosmology: a population of galaxies at redshifts z = 10–14 that appear far too massive, far too luminous, and far too numerous to be compatible with the predictions of the standard ΛCDM model of cosmology.</p>
+
+    <div class="pull">
+      <p>"These galaxies should not exist — yet JWST is finding them at the edge of the observable universe, fully formed within the first 500 million years of cosmic time."</p>
+    </div>
+
+    <p>Under the standard model of structure formation, the universe at z ~ 12 was barely 400 million years old. The hierarchical assembly of dark matter halos — which seeds galaxy formation — had simply not had enough time to produce objects with stellar masses of 10¹⁰ to 10¹¹ solar masses. Yet the landmark studies of <em>Labbe et al. (2023)</em> and <em>Finkelstein et al. (2022–2024)</em> report precisely such objects, detected at high significance across multiple JWST observing programmes including CEERS, JADES, and GLASS.</p>
+    <p>This research project brings together seven undergraduate students — working across three coordinated tracks covering theoretical physics, observational astrophysics, and computational data analysis — to study this tension in depth: to understand its theoretical basis, its observational evidence, and the range of physical explanations that have been proposed.</p>
+  </div>
+
+  <!-- 2. The Science -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">02</span><hr>
+    </div>
+    <h2>The Scientific Question</h2>
+    <p>The core tension can be stated precisely. The ΛCDM model, supplemented by semi-analytic models and hydrodynamical simulations such as IllustrisTNG and FIRE, predicts the abundance of dark matter halos at any given epoch via the <em>halo mass function</em>. The fraction of baryonic mass that can be converted to stars — the stellar-to-halo mass ratio — is further constrained by feedback processes (supernovae, AGN winds) to remain well below unity. These constraints set an effective upper limit on how massive a galaxy can be at any given redshift.</p>
+    <p>The JWST observations appear to violate this limit. Several proposed explanations exist: <em>(i)</em> photometric redshift misidentification causing foreground galaxies to masquerade as high-z sources; <em>(ii)</em> contamination of photometry by active galactic nuclei, inflating inferred stellar masses; <em>(iii)</em> genuine physical modifications to standard galaxy formation, such as a top-heavy initial mass function, reduced stellar feedback, or bursty star formation histories; <em>(iv)</em> exotic physics beyond ΛCDM including modified dark matter properties or primordial black holes as early seed structures.</p>
+    <p>Spectroscopic follow-up by NIRSpec has now confirmed redshifts above z = 10 for a growing number of these candidates — ruling out simple photometric misidentification and sharpening the theoretical challenge considerably.</p>
+  </div>
+
+  <!-- 3. Team Structure -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">03</span><hr>
+    </div>
+    <h2>Team Structure &amp; Track Design</h2>
+    <p>The project is organised into three parallel tracks of two members each, coordinated by the project lead. Each track develops specialised expertise, with regular cross-track synchronisation ensuring the three areas remain integrated. The division reflects the three complementary competencies required to address the scientific question.</p>
+
+    <div class="tracks-grid">
+      <div class="track-card t-theory">
+        <div class="track-card-head">
+          <div class="icon">📐</div>
+          <div class="tname">Theory Track</div>
+          <div class="tmembers">2 members + lead</div>
+        </div>
+        <div class="track-card-body">
+          <ul>
+            <li>Mathematical foundations</li>
+            <li>General Relativity</li>
+            <li>FLRW cosmology &amp; ΛCDM</li>
+            <li>Structure formation theory</li>
+            <li>Halo mass function</li>
+          </ul>
+        </div>
+      </div>
+      <div class="track-card t-astro">
+        <div class="track-card-head">
+          <div class="icon">🌌</div>
+          <div class="tname">Astrophysics Track</div>
+          <div class="tmembers">2 members</div>
+        </div>
+        <div class="track-card-body">
+          <ul>
+            <li>Stellar physics &amp; spectra</li>
+            <li>Galaxy observations &amp; SEDs</li>
+            <li>Lyman break &amp; dropout selection</li>
+            <li>JWST instruments &amp; science</li>
+            <li>Primary literature review</li>
+          </ul>
+        </div>
+      </div>
+      <div class="track-card t-data">
+        <div class="track-card-head">
+          <div class="icon">💻</div>
+          <div class="tname">Data &amp; Computation Track</div>
+          <div class="tmembers">2 members</div>
+        </div>
+        <div class="track-card-body">
+          <ul>
+            <li>Python scientific stack</li>
+            <li>Astropy, photutils, FITS I/O</li>
+            <li>Source extraction &amp; photometry</li>
+            <li>SED fitting (EAZY, BAGPIPES)</li>
+            <li>MAST archive &amp; JWST pipeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p>Weekly cross-track meetings serve a dual purpose: they ensure that progress on one track informs the others, and they function as informal teaching sessions where each pair explains their current material to the rest of the group. This structure has been designed to produce not just research outputs but genuine deep understanding across all three members of each topic area.</p>
+  </div>
+
+  <!-- 4. Roadmap -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">04</span><hr>
+    </div>
+    <h2>18-Month Roadmap</h2>
+    <p>The project proceeds through four broad phases, with all three tracks running in parallel. Phase boundaries are marked by group-wide checkpoints where each track presents its progress.</p>
+
+    <div class="timeline">
+      <!-- Phase 1 -->
+      <div class="tl-phase">
+        <div class="tl-phase-head">
+          <span class="tl-phase-label">Phase 1</span>
+          <span class="tl-phase-name">Mathematical &amp; physical foundations</span>
+          <span class="tl-phase-dur">Months 1–6</span>
+        </div>
+        <div class="tl-phase-bar"><div class="tl-phase-fill fill-ph1" style="width:33%"></div></div>
+        <div class="tl-items">
+          <div class="tl-item"><span class="track-dot dot-t"></span>Linear algebra, index notation, SR</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>Classical &amp; field Lagrangians</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>Differential geometry intro</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>EM spectrum, blackbody radiation</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Stellar physics, HR diagram</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Spectroscopy &amp; spectra</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>NumPy, Matplotlib, Pandas, SciPy</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>Git &amp; reproducible workflows</div>
+          <div class="tl-item"><span class="track-dot dot-all"></span>Phase 1 group checkpoint (M6)</div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="tl-phase">
+        <div class="tl-phase-head">
+          <span class="tl-phase-label">Phase 2</span>
+          <span class="tl-phase-name">Core physics &amp; observational methods</span>
+          <span class="tl-phase-dur">Months 7–10</span>
+        </div>
+        <div class="tl-phase-bar"><div class="tl-phase-fill fill-ph2" style="width:22%"></div></div>
+        <div class="tl-items">
+          <div class="tl-item"><span class="track-dot dot-t"></span>General Relativity (Carroll)</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>FLRW metric &amp; Friedmann equations</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>ΛCDM &amp; cosmological distances</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Galaxy types, luminosity functions</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Photometric redshifts &amp; dropout technique</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Stellar mass estimation &amp; SFR</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>Astropy, FITS, WCS, photutils</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>Source extraction (SExtractor)</div>
+          <div class="tl-item"><span class="track-dot dot-all"></span>Phase 2 group checkpoint (M10)</div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="tl-phase">
+        <div class="tl-phase-head">
+          <span class="tl-phase-label">Phase 3</span>
+          <span class="tl-phase-name">JWST science &amp; data reproduction</span>
+          <span class="tl-phase-dur">Months 11–14</span>
+        </div>
+        <div class="tl-phase-bar"><div class="tl-phase-fill fill-ph3" style="width:22%"></div></div>
+        <div class="tl-items">
+          <div class="tl-item"><span class="track-dot dot-t"></span>Structure formation &amp; halo mass function</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>Epoch of reionization theory</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>UV luminosity function predictions</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>NIRCam / NIRSpec / MIRI deep dive</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Labbe+, Finkelstein+ paper dissection</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Internal literature review presentation</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>MAST archive access &amp; JWST pipeline</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>EAZY photo-z &amp; SED fitting (BAGPIPES)</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>Reproduce published z&gt;10 catalogue (M14)</div>
+        </div>
+      </div>
+
+      <!-- Phase 4 -->
+      <div class="tl-phase">
+        <div class="tl-phase-head">
+          <span class="tl-phase-label">Phase 4</span>
+          <span class="tl-phase-name">Integrated analysis &amp; final outputs</span>
+          <span class="tl-phase-dur">Months 15–18</span>
+        </div>
+        <div class="tl-phase-bar"><div class="tl-phase-fill fill-ph4" style="width:22%"></div></div>
+        <div class="tl-items">
+          <div class="tl-item"><span class="track-dot dot-all"></span>Integrated analysis sprint (M15–16)</div>
+          <div class="tl-item"><span class="track-dot dot-t"></span>Theoretical tension quantification</div>
+          <div class="tl-item"><span class="track-dot dot-d"></span>Luminosity function computation</div>
+          <div class="tl-item"><span class="track-dot dot-a"></span>Observational interpretation</div>
+          <div class="tl-item"><span class="track-dot dot-all"></span>Final report &amp; write-up (M17–18)</div>
+          <div class="tl-item"><span class="track-dot dot-all"></span>Internal symposium presentation (M18)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Track Roadmaps -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">05</span><hr>
+    </div>
+    <h2>Detailed Track Plans</h2>
+
+    <h3>Theory Track</h3>
+
+    <div class="phase-block ph-theory">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 1–2 · M1–M10</span>
+        <span class="ph-title">Mathematical foundations → General Relativity</span>
+        <span class="ph-dur">~10 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>Index notation &amp; Einstein summation (consolidation)</li>
+            <li>Linear algebra: vector spaces, inner products, change of basis, determinants</li>
+            <li>Differential geometry: manifolds, metric tensor g_μν</li>
+            <li>Covariant derivatives &amp; Christoffel symbols</li>
+            <li>Riemann, Ricci tensors &amp; curvature scalar</li>
+            <li>Stress-energy tensor T_μν</li>
+            <li>Einstein field equations from Einstein-Hilbert action</li>
+            <li>Schwarzschild metric &amp; gravitational redshift</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>3Blue1Brown: Essence of Linear Algebra (video series)</li>
+            <li>Carroll: Spacetime and Geometry (primary GR text)</li>
+            <li>Hartle: Gravity (accessible supplementary text)</li>
+            <li>Schulz: A First Course in General Relativity</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block ph-theory">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 3–4 · M11–M18</span>
+        <span class="ph-title">Cosmology → JWST-ready theory</span>
+        <span class="ph-dur">~8 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>FLRW metric derivation from cosmological principle</li>
+            <li>Friedmann equations from Einstein field equations</li>
+            <li>ΛCDM: matter, radiation, dark energy, curvature</li>
+            <li>Cosmological redshift: z = a₀/aₑ − 1</li>
+            <li>Comoving, proper, luminosity &amp; angular distances</li>
+            <li>Linear structure formation &amp; Jeans instability</li>
+            <li>Press-Schechter halo mass function</li>
+            <li>Epoch of reionization &amp; UV luminosity function</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>Ryden: Introduction to Cosmology (primary text)</li>
+            <li>Baumann: Cosmology lecture notes (Cambridge)</li>
+            <li>Peebles: Physical Cosmology (reference)</li>
+            <li>Labbe et al. 2023, Nature (primary literature)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Astrophysics Track</h3>
+
+    <div class="phase-block ph-astro">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 1–2 · M1–M10</span>
+        <span class="ph-title">Stellar physics → Observational galaxy science</span>
+        <span class="ph-dur">~10 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>Electromagnetic spectrum &amp; why JWST observes infrared</li>
+            <li>Blackbody radiation, Planck function, Wien's law</li>
+            <li>Spectral lines: Lyman &amp; Balmer series, Doppler shifts</li>
+            <li>HR diagram &amp; stellar evolution</li>
+            <li>Magnitudes, fluxes, luminosities (AB system)</li>
+            <li>Galaxy morphology, types &amp; spectral energy distributions</li>
+            <li>Cosmological vs spectroscopic vs photometric redshift</li>
+            <li>Lyman break &amp; dropout galaxy selection technique</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>Carroll &amp; Ostlie: Introduction to Modern Astrophysics</li>
+            <li>Ryden &amp; Peterson: Foundations of Astrophysics</li>
+            <li>Conselice et al. 2016 (galaxy census)</li>
+            <li>Steidel et al. (Lyman break galaxy technique papers)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block ph-astro">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 3–4 · M11–M18</span>
+        <span class="ph-title">JWST instruments → Primary literature &amp; the tension</span>
+        <span class="ph-dur">~8 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>NIRCam: 0.6–5μm imaging, filter system, survey design</li>
+            <li>NIRSpec: multi-object spectroscopy, spectroscopic confirmation</li>
+            <li>MIRI: 5–28μm, rest-frame optical at z~10, stellar mass</li>
+            <li>Luminosity function: Schechter form, 1/Vmax estimator</li>
+            <li>Stellar mass estimation: SED fitting, IMF, mass-to-light ratios</li>
+            <li>Star formation rate indicators: UV, Hα, IR calibrations</li>
+            <li>Paper dissection: Labbe+23, Finkelstein+22–24, Curtis-Lake+23</li>
+            <li>Proposed resolutions: AGN, bursty SFR, IMF variation, exotic DM</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>Labbe et al. 2023, Nature (the core paper)</li>
+            <li>Finkelstein et al. 2022, ApJL (UV LF at z&gt;10)</li>
+            <li>Curtis-Lake et al. 2023, Nature Astronomy</li>
+            <li>JWST User Documentation (jwst-docs.stsci.edu)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Data &amp; Computation Track</h3>
+    <p style="font-size:13px; font-family:var(--sans); color:var(--ink-3); margin-bottom:16px;">Note: the computation team already has working knowledge of Python, NumPy and Matplotlib. Phase 1 is therefore abbreviated — the focus shifts quickly to astronomy-specific tooling from month 3 onward.</p>
+
+    <div class="phase-block ph-data">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 1–2 · M1–M8</span>
+        <span class="ph-title">Scientific Python → Astronomy-specific tools</span>
+        <span class="ph-dur">~8 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>Git, GitHub, reproducible notebook workflows</li>
+            <li>Pandas for catalogue manipulation</li>
+            <li>SciPy: integration, curve fitting, statistics</li>
+            <li>Astropy: FITS I/O, units, coordinates, tables</li>
+            <li>WCS &amp; sky coordinate transformations</li>
+            <li>Source extraction: photutils + SExtractor</li>
+            <li>Aperture &amp; PSF photometry</li>
+            <li>Photometric redshift estimation with EAZY</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>Astropy documentation &amp; tutorials (astropy.org)</li>
+            <li>SExtractor manual (Bertin &amp; Arnouts 1996)</li>
+            <li>EAZY documentation (Brammer et al. 2008)</li>
+            <li>Python for Astronomers (astropy-tutorials.readthedocs.io)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block ph-data">
+      <div class="phase-block-head">
+        <span class="ph-label">Phase 3–4 · M9–M18</span>
+        <span class="ph-title">JWST pipeline → Reproduction &amp; original analysis</span>
+        <span class="ph-dur">~10 months</span>
+      </div>
+      <div class="phase-block-body">
+        <div class="phase-col">
+          <div class="phase-col-label">Topics (in sequence)</div>
+          <ul>
+            <li>MAST archive access (portal + astroquery.mast)</li>
+            <li>JWST pipeline stages 1–3 (STScI jwst package)</li>
+            <li>SED fitting with BAGPIPES / CIGALE</li>
+            <li>Reproduce z&gt;10 galaxy catalogue from CEERS or JADES field</li>
+            <li>UV luminosity function computation (1/Vmax method)</li>
+            <li>Statistical comparison: observed vs theory predictions</li>
+            <li>Visualisation for final report &amp; symposium</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-label">Key resources</div>
+          <ul>
+            <li>STScI JWST pipeline documentation</li>
+            <li>BAGPIPES documentation (Carnall et al. 2018)</li>
+            <li>MAST portal: mast.stsci.edu</li>
+            <li>CEERS &amp; JADES public data releases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h3>Software Stack Summary</h3>
+    <table class="tool-table">
+      <thead>
+        <tr><th>Tool</th><th>Purpose</th><th>Introduced</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tool-name">numpy / scipy / matplotlib</span></td><td>Core scientific computing &amp; plotting</td><td>Month 1 (prior knowledge)</td></tr>
+        <tr><td><span class="tool-name">pandas</span></td><td>Tabular catalogue manipulation</td><td>Month 2</td></tr>
+        <tr><td><span class="tool-name">git / github</span></td><td>Version control &amp; team collaboration</td><td>Month 1</td></tr>
+        <tr><td><span class="tool-name">astropy</span></td><td>FITS I/O, WCS, units, coordinates</td><td>Month 4</td></tr>
+        <tr><td><span class="tool-name">photutils</span></td><td>Source detection and photometry</td><td>Month 5</td></tr>
+        <tr><td><span class="tool-name">SExtractor</span></td><td>Fast source extraction on large images</td><td>Month 5</td></tr>
+        <tr><td><span class="tool-name">EAZY</span></td><td>Photometric redshift estimation</td><td>Month 7</td></tr>
+        <tr><td><span class="tool-name">astroquery</span></td><td>Programmatic MAST &amp; archive access</td><td>Month 9</td></tr>
+        <tr><td><span class="tool-name">jwst (STScI pipeline)</span></td><td>JWST data reduction stages 1–3</td><td>Month 9</td></tr>
+        <tr><td><span class="tool-name">BAGPIPES / CIGALE</span></td><td>Full SED fitting and stellar mass estimation</td><td>Month 11</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6. Milestones -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">06</span><hr>
+    </div>
+    <h2>Key Milestones</h2>
+
+    <table class="ms-table">
+      <thead>
+        <tr><th>Month</th><th>Milestone</th><th>Type</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Month 2</td>
+          <td>Kick-off seminar: each track presents their learning plan and first-month progress to the full group</td>
+          <td><span class="ms-badge badge-check">All tracks</span></td>
+        </tr>
+        <tr>
+          <td>Month 6</td>
+          <td>Phase 1 checkpoint: cross-track quiz and mini-presentations; each track teaches the others their core topic</td>
+          <td><span class="ms-badge badge-check">Checkpoint</span></td>
+        </tr>
+        <tr>
+          <td>Month 10</td>
+          <td>Phase 2 checkpoint: theory team presents GR + FLRW; astrophysics team presents galaxy observables; data team demonstrates working photometry pipeline</td>
+          <td><span class="ms-badge badge-check">Checkpoint</span></td>
+        </tr>
+        <tr>
+          <td>Month 12</td>
+          <td>Full literature review presented internally covering Labbe et al. 2023, Finkelstein et al. 2022–24, Curtis-Lake et al. 2023, and proposed theoretical resolutions</td>
+          <td><span class="ms-badge badge-review">Review</span></td>
+        </tr>
+        <tr>
+          <td>Month 14</td>
+          <td>Data team reproduces a z &gt; 10 galaxy photometric catalogue from publicly available MAST data (CEERS or JADES field), verified against published source lists</td>
+          <td><span class="ms-badge badge-data">Data</span></td>
+        </tr>
+        <tr>
+          <td>Month 16</td>
+          <td>Integrated analysis sprint: all three tracks collaborate to quantify the tension between observed galaxy populations and ΛCDM theoretical predictions</td>
+          <td><span class="ms-badge badge-check">All tracks</span></td>
+        </tr>
+        <tr>
+          <td>Month 18</td>
+          <td>Final written report and internal symposium presentation; consideration of arXiv preprint submission or conference abstract</td>
+          <td><span class="ms-badge badge-output">Output</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 7. Expected Results -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">07</span><hr>
+    </div>
+    <h2>Expected Results</h2>
+    <p>The project has two categories of expected outcomes: theoretical results — what the team will be able to understand, derive, and articulate about the physics — and practical, real-world results in the form of concrete deliverables.</p>
+
+    <h3>Theoretical outcomes</h3>
+    <div class="results-grid">
+      <div class="result-box result-theory">
+        <div class="result-box-label">Theory track</div>
+        <div class="result-box-title">GR &amp; cosmological theory</div>
+        <ul>
+          <li>Derive the FLRW metric from first principles</li>
+          <li>Derive Friedmann equations from Einstein field equations</li>
+          <li>Compute cosmological redshift analytically</li>
+          <li>Explain the halo mass function and its limits</li>
+          <li>Quantify theoretical upper bounds on stellar mass at z~12</li>
+          <li>Evaluate proposed beyond-ΛCDM resolutions</li>
+        </ul>
+      </div>
+      <div class="result-box result-astro">
+        <div class="result-box-label">Astrophysics track</div>
+        <div class="result-box-title">Observational understanding</div>
+        <ul>
+          <li>Explain why JWST observes infrared at these redshifts</li>
+          <li>Describe Lyman break dropout selection in detail</li>
+          <li>Interpret spectral energy distributions of high-z galaxies</li>
+          <li>Critically evaluate stellar mass uncertainty sources</li>
+          <li>Assess strength of evidence in Labbe et al. &amp; Finkelstein et al.</li>
+          <li>Distinguish between proposed physical explanations</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Real-world deliverables</h3>
+    <div class="results-grid">
+      <div class="result-box result-data">
+        <div class="result-box-label">Data track</div>
+        <div class="result-box-title">Computational outputs</div>
+        <ul>
+          <li>A working photometric pipeline from FITS to source catalogue</li>
+          <li>Reproduced z &gt; 10 galaxy catalogue from public MAST data</li>
+          <li>Photometric redshift estimates using EAZY on JWST photometry</li>
+          <li>SED-fitted stellar mass estimates using BAGPIPES</li>
+          <li>UV luminosity function computed via 1/Vmax method</li>
+          <li>All code version-controlled and documented on GitHub</li>
+        </ul>
+      </div>
+      <div class="result-box result-group">
+        <div class="result-box-label">Full group</div>
+        <div class="result-box-title">Group-level outputs</div>
+        <ul>
+          <li>Internal literature review document (month 12)</li>
+          <li>Quantified tension: observed vs ΛCDM predictions</li>
+          <li>Final written research report (~30–50 pages)</li>
+          <li>Internal symposium presentation (month 18)</li>
+          <li>Potential arXiv preprint or conference abstract</li>
+          <li>A collaborative foundation for future postgraduate work</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pull">
+      <p>The deepest result of this project is not a paper or a catalogue — it is seven students who genuinely understand one of the most exciting open questions in modern physics, and who have built the tools to contribute to answering it.</p>
+    </div>
+  </div>
+
+  <!-- 8. Primary Literature -->
+  <div class="section">
+    <div class="section-rule">
+      <span class="section-num">08</span><hr>
+    </div>
+    <h2>Primary Literature</h2>
+    <p>The following papers form the observational core of the project. All are publicly available on arXiv.</p>
+    <table class="ms-table">
+      <thead>
+        <tr><th>Paper</th><th>Key result</th><th>Track relevance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Labbe et al. 2023, <em>Nature</em>, 616, 266</td>
+          <td>Six massive galaxy candidates at z ~ 7–10 with M⋆ up to ~10¹¹ M☉ — the paper that ignited the debate</td>
+          <td><span class="ms-badge badge-check">All</span></td>
+        </tr>
+        <tr>
+          <td>Finkelstein et al. 2022, <em>ApJL</em>, 940, L55</td>
+          <td>Remarkably luminous z ~ 12 galaxy candidate from CEERS; UV luminosity function above model predictions</td>
+          <td><span class="ms-badge badge-review">Astro + Data</span></td>
+        </tr>
+        <tr>
+          <td>Curtis-Lake et al. 2023, <em>Nature Astronomy</em>, 7, 622</td>
+          <td>Spectroscopic confirmation of four galaxies at z = 10.3–13.2 with NIRSpec — rules out photo-z errors</td>
+          <td><span class="ms-badge badge-review">Astro</span></td>
+        </tr>
+        <tr>
+          <td>Naidu et al. 2022, <em>ApJL</em>, 940, L14</td>
+          <td>Two bright galaxy candidates at z ~ 11–13 from GLASS-JWST; early evidence for the UV LF excess</td>
+          <td><span class="ms-badge badge-review">Astro + Data</span></td>
+        </tr>
+        <tr>
+          <td>Boylan-Kolchin 2023, <em>Nature Astronomy</em>, 7, 731</td>
+          <td>Theoretical perspective: quantifies the degree to which JWST galaxies challenge ΛCDM predictions</td>
+          <td><span class="ms-badge badge-check">Theory</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- end body-content -->
+
+<!-- ══ FOOTER ══ -->
+<div class="doc-footer">
+  <span>JWST Impossible Galaxies · Undergraduate Research Project · 2025–2026</span>
+  <span>7 members · 3 tracks · 18 months</span>
+</div>
+
+</body>
+</html>
